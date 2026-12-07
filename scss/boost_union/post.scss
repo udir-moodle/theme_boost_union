@@ -2527,7 +2527,7 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
 }
 
 /* Moodle core adds the class 'iconsize-big' to all icons from its 'b/' icon set which can be picked as smart menu item
-   icons and renders them with 32px (see theme/boost/scss/moodle/icons.scss). Within the smart menu items, regardless
+   icons and renders them with 64px (see theme/boost/scss/moodle/icons.scss). Within the smart menu items, regardless
    of their location (this includes the primary navigation drawer on small screens), these icons are shrunk to the
    normal icon size. */
 .theme-boost-union-smartmenu .boost-union-smartmenuitem i.icon.iconsize-big {
@@ -2673,6 +2673,17 @@ body.theme_boost-union-footerbuttonnone.jsenabled {
         /* The bottom padding of the dropdown menu is removed when the menu description is the last element in the menu. */
         &:has(.carousel-item.active > .menu-description:last-child) {
             padding-bottom: 0;
+        }
+
+        /* The carousel clips its content (Bootstrap gives the carousel-inner container overflow: hidden). If the menu
+           help icon is the first element in the menu, the top of the focus outline of the help icon would be cut off.
+           Thus, the top padding of the dropdown menu is removed in this case as well and given to the help icon
+           instead. The space above the help icon is the same then, but it is within the carousel now. */
+        &:has(.carousel-item.active > .menu-helpicon:first-child) {
+            padding-top: 0;
+        }
+        .carousel-item > .menu-helpicon:first-child {
+            padding-top: var(--#{$prefix}dropdown-padding-y);
         }
 
         /* A menu item. */

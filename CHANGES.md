@@ -4,8 +4,20 @@ moodle-theme_boost_union
 Changes
 -------
 
+### v5.3-r5
+
+* 2026-12-04 - Upstream change: Adopt changes from MDL-90119 to stop the arrow keys from sliding through all submenus of the user menu, as the user menu carousel still used Bootstrap 4 data attributes which are ignored by Bootstrap 5. The arrow keys open a submenu and return to the parent menu now, on all levels of the smart menus in the user menu and on the third level of the smart menus in the main navigation and the menu bar, and the focus returns to the link which opened the submenu, resolves #1440.
+* 2026-12-04 - Release: Raise the required Moodle core version to 5.3.2 as the upstream changes from MDL-90101 and MDL-90206 which were adopted in v5.3-r3 rely on Moodle 5.3.2, resolves #1486.
+* 2026-12-02 - Bugfix: The title and aria-label of the icon of a smart menu item showed the placeholders of the item title unreplaced, resolves #1463.
+* 2026-12-02 - Bugfix: The activity icon in the course index did not get any color for activities which were completed with a passing grade if the completion indication was configured to be shown as icon color.
+* 2026-12-02 - Bugfix: The activity icon in the course index kept the color of its previous completion state until the next page load if the completion indication was configured to be shown as icon color and an activity was set back to incomplete.
+* 2026-12-02 - Bugfix: The 'Collapse all / Expand all' control in the course index did not work if the course contained an (empty) subsection and the completion indication was configured to be shown at the end of the line or as icon color, resolves #998
+* 2026-11-29 - Bugfix: Smart menu items of type 'Dynamic courses' listed the site home course (named like the site) as a course if it matched the configured conditions (e.g. with the date range 'Present'), resolves #958
+* 2026-11-29 - Bugfix: Keep the focus outline of the menu help icon of the smart menus in the main navigation and in the menu bar fully visible, as the carousel within the smart menu dropdowns cut off its top otherwise, resolves #963.
+
 ### v5.3-r4
 
+* 2026-11-24 - Tests: Add Behat scenarios which verify that the big Moodle core icons are shrunk to the normal icon size within smart menu items in all locations, helps to resolve #938.
 * 2026-11-24 - Bugfix: The breadcrumb on the section page of an empty general section ended with the name of the first section after the general section (or did not contain any section at all) and the breadcrumb on the section page of a subsection did not end with the subsection due to a navigation glitch in Moodle core (MDL-90146), Boost Union works around this glitch now, resolves #704
 * 2026-11-24 - Bugfix: Breadcrumb items without a link were not removed from the breadcrumb as it is done in Boost core, resulting in orphaned items like 'Course administration' or 'Grade administration' on course subpages, resolves #704
 * 2026-11-24 - Bugfix: The last breadcrumb item on course subpages remained a link if the category breadcrumbs were enabled, now it is only kept as a link if it is a category item (on the course main page), resolves #704
