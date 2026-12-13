@@ -4,6 +4,16 @@ moodle-theme_boost_union
 Changes
 -------
 
+### v5.3-r6
+
+* 2026-12-13 - Bugfix: Moodle Workplace™ was not detected if the admin directory of the Moodle instance had been renamed with $CFG->admin
+* 2026-12-11 - Feature: Use the image picker element of the companion plugin tool_imagepicker (if it is installed) for the course header image in the course settings to allow teachers to crop the image, add a recommendation to install tool_imagepicker, resolves #1395
+* 2026-12-12 - Bugfix: The round background of the completion icon of the current page item in the course index was stretched to an oval when the course index activity type icons were enabled (regression from #1340), resolves #1524
+* 2026-12-11 - Bugfix: The course header image, the course overview fallback image and the advertisement tile and slider background images were not updated in the browser after they were replaced by a file with the same name as the browser kept showing the cached old image, resolves #1404
+* 2026-12-05 - Bugfix: Position and size all page elements below the navbar (drawers, message drawer, sticky headers, popovers and editor dialogs) correctly when the smart menu menu bar is shown, and verify this with Behat tests, resolves #816, #817, #870, #879, #899, #957, #1078, #1109.
+* 2026-12-11 - Bugfix: The recommendation details modal escaped HTML in recommendation descriptions, so line breaks and links (e.g. in the MWP extension recommendation) were shown as raw markup, resolves #1526.
+* 2026-12-08 - Bugfix: Pages with the maintenance layout (e.g. the "New settings" page during an upgrade) missed the end-of-body JavaScript, so colour pickers kept spinning there, resolves #1521.
+
 ### v5.3-r5
 
 * 2026-12-04 - Upstream change: Adopt changes from MDL-90119 to stop the arrow keys from sliding through all submenus of the user menu, as the user menu carousel still used Bootstrap 4 data attributes which are ignored by Bootstrap 5. The arrow keys open a submenu and return to the parent menu now, on all levels of the smart menus in the user menu and on the third level of the smart menus in the main navigation and the menu bar, and the focus returns to the link which opened the submenu, resolves #1440.
